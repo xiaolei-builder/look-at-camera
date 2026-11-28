@@ -33,7 +33,7 @@ export function advance(m,tick) {
 export function pose(m, idleWave=m.idlePhase*2*Math.PI/256) {
   const t=m.tick*STEP/1000;
   const wave=Math.sin(t*4.8+idleWave);
-  const blink=clamp(1-Math.abs(t-2.47)/.135);
+  const blink=clamp(1-Math.abs(t-2.42)/.135);
   return {catX:m.catX,catY:m.catY,child:m.child,blink,
     tipX:172-139*m.turned+wave*6, tipY:171+49*m.turned+wave*6, bend:m.turned};
 }
