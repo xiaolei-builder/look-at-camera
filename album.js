@@ -203,9 +203,16 @@ motion.addEventListener('change',()=>{
 function route(){
  const u=new URL(location.href), level=Number(u.searchParams.get('l')||4);
  const fallback=validLevel(level)?level:4;
+ const key=u.hash.startsWith('#shot=')?u.hash.slice(6):'';
+ const photo=unpack(key);
+ if(photo){enter(photo.n,key);return;}
+ const earlyPage={1:'./',2:'./birthday.html',3:'./self-timer.html'}[level];
+ if(earlyPage){
+  const dest=new URL(earlyPage,u);
+  u.searchParams.delete('l');dest.search=u.search;dest.hash=u.hash;
+  location.replace(dest.href);return;
+ }
  if(u.hash){
-  const key=u.hash.startsWith('#shot=')?u.hash.slice(6):'',m=unpack(key);
-  if(m){enter(m.n,key);return;}
   enter(fallback).then(()=>msg('这张相片无法还原，可以从本关重新拍。'));return;
  }
  if(saved&&saved.level===fallback&&saved.phase==='book'){s=fresh(fallback);saved=null;book();return;}
