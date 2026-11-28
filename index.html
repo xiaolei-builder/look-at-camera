@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3e8ce"><meta name="description" content="猫尾巴挡住了爷爷！拖动鱼干，抓住三秒钟里的全家福瞬间。">
+<link rel="icon" href="data:,"><title>看镜头！ · 客厅全家福</title><link rel="stylesheet" href="./style.css"><link rel="preload" as="image" href="./portrait.webp">
+</head><body><div class="room" id="room"><header><h1>看镜头！</h1><span>全家福 · 客厅</span></header>
+<main><div class="camera"><div class="glass" id="glass" role="group" aria-label="全家福取景区域，点按或拖动鱼干，镜头在中央虚线圈">
+<img src="./portrait.webp" id="picture" alt="爷爷抱着一只橘猫，父母与孩子围坐在沙发前">
+<canvas id="people" aria-hidden="true"></canvas><canvas id="tail" aria-hidden="true"></canvas>
+<i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+<span class="timer" id="timer" aria-hidden="true">◷ 3.0s</span><span id="reticle" class="reticle" hidden></span>
+<span id="pin" class="bait-pin" hidden><i class="fish"></i></span></div><output id="photo-label" hidden></output></div>
+<aside><h2 class="status" id="status" aria-live="polite">正在打开相机…</h2>
+<p class="hint" id="hint">一家四口拍张合照，橘猫也来凑热闹。</p>
+<button class="bait" id="bait" disabled><i class="fish" aria-hidden="true"></i><span>挪动鱼干</span></button>
+<button class="shutter" id="shot" disabled>拍一张</button>
+<button class="secondary" id="step" hidden>推后 0.2 秒</button>
+<button class="secondary" id="share" hidden>请朋友来拍</button>
+<p class="feedback" id="message" role="status" hidden></p><input readonly class="fallback" id="link" aria-label="复制重拍链接" hidden>
+</aside></main></div><noscript>请开启 JavaScript，重新打开相机。</noscript><script type="module" src="./app.js"></script></body></html>
