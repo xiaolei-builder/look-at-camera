@@ -46,11 +46,11 @@ function paint() {
 }
 function reset() {
   stop();round=newBirthday();elapsed=0;shared=false;state('ready');
-  $('room').classList.remove('finished');$('photo-label').hidden=$('share').hidden=$('link').hidden=$('pin').hidden=$('step').hidden=$('bait').hidden=true;
+  $('next').hidden=true;$('room').classList.remove('advance','finished');$('photo-label').hidden=$('share').hidden=$('link').hidden=$('pin').hidden=$('step').hidden=$('bait').hidden=true;
   $('back').hidden=false;$('shot').disabled=false;$('bait').disabled=false;
-  copy('chapter','第二关 / 共两关');copy('shot','开始拍摄');copy('bait-text','现在引猫');copy('status','等她吹完，再拍。');
+  copy('chapter','第二关 / 共三关');copy('shot','开始拍摄');copy('bait-text','现在引猫');copy('status','等她吹完，再拍。');
   copy('hint',slow.matches?'按「开始拍摄」，再用「推后 0.2 秒」观察火苗。鱼干只能用一次。':'你有六秒和一条小鱼干。先观察火苗，等尾巴让开、孩子抬头时再拍。');
-  $('back').href=hasFirst?'./#shot='+firstKey:'./';copy('back',hasFirst?'看第一张合照':'回到客厅');message();
+  message();
   if(location.hash.startsWith('#shot='))try{history.replaceState(null,'',location.pathname+location.search);}catch{}
   paint();
 }
@@ -71,9 +71,16 @@ function finish(){
   if(r.turned)reasons.push(r.childReason);
   copy('status',r.won?'生日快乐！':r.turned&&r.blocked?'还差两张脸。':r.turned?(birthdayPose(round).expired?'孩子又低头了。':'拍到吹蜡烛了。'):'这次又差爷爷。');
   copy('hint',(shared?'朋友拍下了这一刻。':'')+(r.won?'蜡烛刚灭，四个人都看着镜头。':reasons.join('，')+'。'));
-  copy('chapter',shared?'朋友的生日照':r.won&&hasFirst?'两关完成':r.won?'生日照拍齐了':'第二关 · 拍摄结果');
+  copy('chapter',shared?'朋友的生日照':r.won?'生日照拍齐了':'第二关 · 拍摄结果');
   copy('photo-label','生日照　·　'+r.faces+'/4 看镜头　·　'+(round.tick*STEP/1000).toFixed(2)+' 秒');
   copy('shot',shared?'我来重拍':r.won?'再拍生日照':'重拍这关');
+  const next=!shared&&r.won;$('next').hidden=!next;$('room').classList.toggle('advance',next);
+  if(next){
+    const dest=new URL('./self-timer.html',location.href);
+    dest.searchParams.set('birthday',packBirthday(round));
+    if(hasFirst)dest.searchParams.set('first',firstKey);
+    $('next').href=dest.href;
+  }
 }
 function commitFish(x,y){
   sync();
@@ -128,6 +135,7 @@ $('share').onclick=()=>{
   sharePhoto(url,'生日蜡烛吹灭的瞬间，换你来拍。',message,$('link'));
 };
 function route(){
+  $('back').href=hasFirst?'./#shot='+firstKey:'./';copy('back',hasFirst?'看第一张合照':'回到客厅');
   const raw=location.hash,from=raw.startsWith('#shot=')?unpackBirthday(raw.slice(6)):null;
   if(!from){reset();if(raw)message('这张生日照无法还原，可以重新拍。');return;}
   stop();round=from;shared=true;message();$('link').hidden=true;state('ready');finish();

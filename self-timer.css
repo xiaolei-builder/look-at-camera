@@ -1,0 +1,9 @@
+.selfie .glass{cursor:default}.selfie canvas{display:block}
+#spots{position:absolute;inset:0;pointer-events:none}
+#spots button{position:absolute;bottom:7%;pointer-events:auto;background:#fff3d9f2;color:#393c32;border:2px solid #414537;border-radius:20px;font-size:13px;font-weight:700;min-height:44px;padding:5px 11px;box-shadow:0 2px #505342}
+#spots button:first-child{left:4%}#spots button:last-child{right:4%}
+#spots button[aria-pressed=true]{background:#f7c466;outline:2px solid #fff3d9}
+#choices{display:grid;gap:10px;margin-top:16px;max-width:300px}
+#choices button{margin:0}#choices .shutter:before{display:none}#choices .shutter,#choices .bait{padding:9px 12px}
+.selfie .timer{min-width:64px;text-align:center}
+@media(max-width:540px){.selfie aside{display:block}#choices{display:flex;flex-wrap:wrap;max-width:none}#choices button{flex:1 1 128px;max-width:none}#choices .secondary{flex-basis:100%}.selfie .scene-link{margin-inline:auto}}

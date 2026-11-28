@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3e8ce"><meta name="description" content="三秒自拍，给奶奶留个座。放好鱼干，选一条路，看看最后能拍齐几个人。">
+<link rel="icon" href="data:,"><title>看镜头！ · 摄影师也要入镜</title><link rel="stylesheet" href="./style.css?v=self-timer"><link rel="stylesheet" href="./self-timer.css">
+<link rel="preload" as="image" href="./timer-setup.webp">
+</head><body><div class="room selfie" id="room"><header><h1>看镜头！</h1><span>第三关 · 限时自拍</span></header><main>
+<div class="camera"><div class="glass" role="group" aria-label="沙发右边给奶奶留了座，左边有窗，右边有红凳">
+<canvas id="scene" aria-label="客厅自拍取景器"></canvas>
+<i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i><span class="timer" id="timer" aria-hidden="true">◷ 3.0s</span>
+<div id="spots" role="group" aria-label="选择鱼干的位置" hidden><button data-food="window" aria-pressed="true">窗边放鱼干</button><button data-food="stool" aria-pressed="false">凳边放鱼干</button></div>
+</div><output id="photo-label" hidden></output></div><aside>
+<p class="chapter" id="chapter">第三关 / 共三关</p><h2 class="status" id="status" aria-live="polite">自拍相机准备中…</h2>
+<p class="hint" id="hint">给摄影师奶奶留个座。</p><div id="choices">
+<button class="shutter" id="start" disabled>开始自拍</button>
+<button class="shutter" data-run="window" hidden>贴窗跑 · 1.4 秒</button>
+<button class="bait" data-run="stool" hidden>绕凳跑 · 2.3 秒</button>
+<button class="secondary" id="step" hidden>推后 0.2 秒</button>
+<button class="secondary" id="share" hidden>请朋友来拍</button>
+</div><a class="secondary scene-link" id="back" href="./birthday.html">回到生日关</a>
+<p class="feedback" id="message" role="status" hidden></p><input class="fallback" id="link" aria-label="复制自拍重拍链接" readonly hidden>
+</aside></main></div><noscript>请开启 JavaScript 后重新打开相机。</noscript><script type="module" src="./self-timer.js"></script></body></html>

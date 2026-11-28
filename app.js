@@ -103,7 +103,7 @@ function finish() {
   bait.hidden=true;shot.disabled=false;shot.textContent=shared?'我来重拍':'重拍这张';$('share').hidden=false;
   const unlocked=!shared && r.faces===4;
   room.classList.toggle('advance',unlocked);$('next').hidden=!unlocked;
-  if(unlocked) $('next').href='./birthday.html?first='+encode(moment);
+  if(unlocked) $('next').href='./birthday.html?v=self-timer&first='+encode(moment);
 }
 shot.onclick=()=>{
   if(phase==='done'){reset();return;}
