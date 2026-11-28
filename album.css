@@ -1,0 +1,12 @@
+.album #tools{display:grid;gap:9px;margin:15px 0 10px}.control{position:relative;display:block;font-size:14px;font-weight:720;line-height:1.4}.control span{display:flex;justify-content:space-between;gap:5px}.control output{font:600 13px system-ui;color:#4d594a}
+.control input{position:relative;display:block;width:100%;height:35px;margin:0;accent-color:#a5432a;touch-action:pan-y;cursor:pointer}
+.marker{position:absolute;bottom:1px;left:50%;pointer-events:none;color:#485c48;font:800 10px/1 system-ui;transform:translateX(-50%)}
+#buttons{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}#buttons button{margin:0}
+#tools .bait{margin:0;max-width:none}.feedback-line{font-size:13px;color:#4c5c48;min-height:1.4em;margin:0}
+#targets{position:absolute;inset:0;pointer-events:none}.bubble-hit{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);min-height:0;background:transparent;border:0;border-radius:50%;padding:0}
+.album.shot .glass,.album.exposing .glass{cursor:default}.album #book{max-width:930px;margin:auto}.bookhead{display:flex;align-items:center;gap:20px}.bookhead img{width:clamp(70px,18%,135px);border:5px solid #fff7e3;transform:rotate(-3deg)}.bookhead h2{font-size:clamp(23px,4vw,36px);margin:4px 0}
+#legacy{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}#legacy a{color:#314f42}
+#prints{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:13px}
+.print{padding:5px 5px 8px;background:#fff9ea;border:1px solid #d9c9aa;box-shadow:0 3px 3px #55462c25;font-size:13px;font-weight:650;line-height:1.5}.print canvas{position:static;display:block;width:100%;aspect-ratio:1;height:auto;margin-bottom:4px}
+#again{margin-top:15px}.album .scene-link{margin-top:10px}.album :focus-visible{outline-offset:2px}
+@media(max-width:540px){.album aside{display:block}#buttons .shutter{flex:1 1 150px;max-width:none}#buttons .secondary{margin:0;justify-self:auto;min-height:44px}.album #tools{gap:5px;margin:9px 0}.control input{height:32px}.album header{gap:10px}.album header span{font-size:12px}.album .status{margin:4px 0}.album .chapter{margin:0}}

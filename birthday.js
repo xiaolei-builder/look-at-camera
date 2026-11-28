@@ -48,7 +48,7 @@ function reset() {
   stop();round=newBirthday();elapsed=0;shared=false;state('ready');
   $('next').hidden=true;$('room').classList.remove('advance','finished');$('photo-label').hidden=$('share').hidden=$('link').hidden=$('pin').hidden=$('step').hidden=$('bait').hidden=true;
   $('back').hidden=false;$('shot').disabled=false;$('bait').disabled=false;
-  copy('chapter','第二关 / 共三关');copy('shot','开始拍摄');copy('bait-text','现在引猫');copy('status','等她吹完，再拍。');
+  copy('chapter','第二关 / 共十三关');copy('shot','开始拍摄');copy('bait-text','现在引猫');copy('status','等她吹完，再拍。');
   copy('hint',slow.matches?'按「开始拍摄」，再用「推后 0.2 秒」观察火苗。鱼干只能用一次。':'你有六秒和一条小鱼干。先观察火苗，等尾巴让开、孩子抬头时再拍。');
   message();
   if(location.hash.startsWith('#shot='))try{history.replaceState(null,'',location.pathname+location.search);}catch{}
@@ -76,7 +76,7 @@ function finish(){
   copy('shot',shared?'我来重拍':r.won?'再拍生日照':'重拍这关');
   const next=!shared&&r.won;$('next').hidden=!next;$('room').classList.toggle('advance',next);
   if(next){
-    const dest=new URL('./self-timer.html',location.href);
+    const dest=new URL('./self-timer.html?v=album',location.href);
     dest.searchParams.set('birthday',packBirthday(round));
     if(hasFirst)dest.searchParams.set('first',firstKey);
     $('next').href=dest.href;

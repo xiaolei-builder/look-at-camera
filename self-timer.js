@@ -35,11 +35,11 @@ function setFood(side){
   painter.draw(round,phase);
 }
 function ready(){
-  stopClock();accumulated=0;round=newSelfie();setPhase('ready');delete $('room').dataset.photo;$('room').classList.remove('finished');
+  stopClock();accumulated=0;round=newSelfie();setPhase('ready');delete $('room').dataset.photo;$('album-next').hidden=true;$('room').classList.remove('finished');
   $('spots').hidden=false;$('start').hidden=false;$('start').disabled=false;$('back').hidden=false;
   $('photo-label').hidden=$('share').hidden=$('step').hidden=$('link').hidden=true;
   for(const b of lanes)b.hidden=true;
-  text('chapter','第三关 / 共三关');text('status','给奶奶留个座。');text('start','开始自拍');text('timer','◷ 3.0s');
+  text('chapter','第三关 / 共十三关');text('status','给奶奶留个座。');text('start','开始自拍');text('timer','◷ 3.0s');
   text('hint','奶奶在相机后面。先选一边放鱼干，再按自拍。窗边是近路，凳边需要绕一下。');
   if(location.hash.startsWith('#shot='))try{history.replaceState(null,'',location.pathname+location.search);}catch{}
   updateBack();message();setFood('window');
@@ -73,6 +73,14 @@ function finish(shared=false){
   $('photo-label').hidden=$('start').hidden=$('share').hidden=$('back').hidden=false;
   $('start').disabled=false;$('spots').hidden=$('step').hidden=$('link').hidden=true;
   for(const b of lanes)b.hidden=true;
+  const next=$('album-next');next.hidden=shared||p.photo!=='win';
+  if(!next.hidden){
+    const dest=new URL('./album.html',location.href);
+    dest.searchParams.set('selfie',packSelfie(round));
+    if(hasBirthday)dest.searchParams.set('birthday',birthdayKey);
+    if(hasFirst)dest.searchParams.set('first',firstKey);
+    next.href=dest.href;
+  }
   text('start',shared?'我来重拍':'再拍一次');message();updateBack();
 }
 function setTick(value){

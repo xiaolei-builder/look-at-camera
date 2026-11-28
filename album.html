@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f3e8ce"><title>看镜头！ · 全家出门拍</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css?v=album"><link rel="stylesheet" href="./album.css"></head>
+<body><div class="room album" id="room"><header><h1>看镜头！</h1><span id="location">全家出门拍</span></header>
+<main id="studio"><div class="camera"><div class="glass" id="glass" aria-label="相机取景区"><canvas id="photo" role="img" aria-label="全家出门拍取景器"></canvas>
+<i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i><div id="targets"></div>
+</div><output id="photo-label" hidden></output></div>
+<aside><p class="chapter" id="chapter"></p><h2 id="status" class="status" aria-live="polite">正在装入底片…</h2><p class="hint" id="hint"></p>
+<div id="tools"></div><div id="buttons"><button id="shoot" class="shutter" disabled>拍一张</button><button id="next" class="shutter next" hidden></button><button id="step" class="secondary" hidden>推后 0.2 秒</button><button id="retry" class="secondary" hidden>重拍本关</button><button id="share" class="secondary" hidden>请朋友来拍</button><button id="return" class="secondary" hidden>回到相册</button></div>
+<p class="feedback" id="message" role="status" hidden></p><input class="fallback" id="link" aria-label="复制照片链接" readonly hidden></aside></main>
+<section id="book" hidden><div class="bookhead"><img src="./album-art/book.webp" alt="摊开的家庭相册"><div><p class="chapter">全家出门拍</p><h2>这一趟的照片</h2><p id="count"></p></div></div><div id="legacy"></div><div id="prints"></div><button id="again" class="secondary">从草帽底下再拍一轮</button></section></div>
+<noscript>请开启 JavaScript 后打开相机。</noscript><script type="module" src="./album.js"></script></body></html>
