@@ -29,3 +29,12 @@ html{background:#f3e8ce;color-scheme:light}body{background-color:#f3e8ce;backgro
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
 body{min-height:100vh;min-height:100svh;display:flow-root}button{-webkit-tap-highlight-color:transparent}
+.next{padding:10px 12px;text-decoration:none;margin-top:18px}
+.next::before{display:none}.next:focus-visible,.scene-link:focus-visible{outline:3px solid #ae351f;outline-offset:4px}
+.advance #shot{color:var(--ink);background:#fff5d7;margin-top:10px}.advance #shot:before{display:none}
+.scene-link{width:fit-content;text-decoration:underline;text-underline-offset:3px;border:0;margin-top:5px}
+.chapter{font-size:13px;color:#495849;font-weight:750;margin:0 0 7px;letter-spacing:.08em}
+#birthday-photo{position:absolute;inset:0;width:100%;height:100%}.birthday .bait:disabled{cursor:default}
+.birthday .shutter{margin-top:12px}.birthday .timer{min-width:65px;text-align:center}
+@media(max-width:540px){.next,.scene-link,.chapter{grid-column:1/-1}.chapter{margin:0}
+.finished .next,.birthday .shutter{margin-top:4px}.scene-link{justify-self:center}.birthday[data-phase="ready"] #shot{grid-column:1/-1}}

@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3e8ce"><meta name="description" content="孩子就要吹灭生日蜡烛了。一条鱼干，两次判断，拍下全家抬头的瞬间。">
+<link rel="icon" href="data:,"><title>看镜头！ · 生日蜡烛</title><link rel="stylesheet" href="./style.css?v=birthday">
+<link rel="preload" as="image" href="./birthday-blow.webp"><link rel="preload" as="image" href="./birthday-smile.webp"></head>
+<body><div class="room birthday" id="room"><header><h1>看镜头！</h1><span>第二关 · 生日蜡烛</span></header>
+<main><div class="camera"><div class="glass" id="glass" role="group" aria-label="生日照取景器，拍摄中可点按或拖放一次鱼干">
+<canvas id="birthday-photo" aria-label="孩子准备吹灭草莓蛋糕上的蜡烛，爷爷抱着橘猫"></canvas>
+<i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+<span class="timer" id="timer" aria-hidden="true">◷ 6.0s</span><span id="pin" class="bait-pin" hidden><i class="fish"></i></span>
+</div><output id="photo-label" hidden></output></div><aside>
+<p class="chapter" id="chapter">第二关 / 共两关</p><h2 class="status" id="status" aria-live="polite">生日照准备中…</h2>
+<p class="hint" id="hint">等孩子吹灭蜡烛，抬头看镜头。</p>
+<button class="bait" id="bait" hidden><i class="fish" aria-hidden="true"></i><span id="bait-text">现在引猫</span></button>
+<button class="shutter" id="shot" disabled>开始拍摄</button>
+<button class="secondary" id="step" hidden>推后 0.2 秒</button><button class="secondary" id="share" hidden>请朋友来拍</button>
+<a class="secondary scene-link" id="back" href="./">回到客厅</a>
+<p class="feedback" id="message" role="status" hidden></p><input readonly class="fallback" id="link" aria-label="复制生日照重拍链接" hidden></aside></main></div>
+<noscript>请开启 JavaScript 后重新打开客厅。</noscript><script type="module" src="./birthday.js"></script></body></html>

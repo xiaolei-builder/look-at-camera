@@ -1,5 +1,6 @@
+import {sharePhoto} from './share.js';
 import {newMoment,lure,advance,pose,evaluate,encode,decode,clamp,lens,STEP,LAST} from './moment.js';
-import {Portrait} from './portrait.js';
+import {Portrait} from './portrait.js?v=birthday';
 
 const $=id=>document.getElementById(id);
 const room=$('room'), glass=$('glass'), bait=$('bait'), shot=$('shot'), slow=matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,7 +43,7 @@ function paint(now=performance.now()) {
 function reset() {
   stopFrame();moment=newMoment();shared=false;grip=null;clock=0;anchor=null;
   idleEpoch=performance.now();lastPaint=-100;setPhase('ready');
-  room.classList.remove('finished');bait.disabled=shot.disabled=false;
+  $('next').hidden=true;room.classList.remove('advance','finished');bait.disabled=shot.disabled=false;
   bait.hidden=false;shot.textContent='拍一张';$('share').hidden=$('step').hidden=$('pin').hidden=$('reticle').hidden=$('photo-label').hidden=$('link').hidden=true;
   $('timer').textContent='◷ 3.0s';msg();setText('爷爷，露脸啦！',slow.matches?'挪鱼干后，用「推后 0.2 秒」慢慢挑选拍摄时机。':'把小鱼干拖进照片，或点一下放到镜头边。三秒内找准时机拍一张。');
   if(location.hash.startsWith('#shot='))try{history.replaceState(null,'',location.pathname+location.search);}catch{}
@@ -100,6 +101,9 @@ function finish() {
   $('photo-label').textContent='客厅合照　·　'+r.faces+'/4 看镜头　·　'+(moment.tick*STEP/1000).toFixed(2)+' 秒';
   $('photo-label').hidden=false;$('pin').hidden=$('reticle').hidden=$('step').hidden=true;
   bait.hidden=true;shot.disabled=false;shot.textContent=shared?'我来重拍':'重拍这张';$('share').hidden=false;
+  const unlocked=!shared && r.faces===4;
+  room.classList.toggle('advance',unlocked);$('next').hidden=!unlocked;
+  if(unlocked) $('next').href='./birthday.html?first='+encode(moment);
 }
 shot.onclick=()=>{
   if(phase==='done'){reset();return;}
@@ -133,10 +137,7 @@ slow.addEventListener('change',()=>{
 $('share').onclick=async()=>{
   if(phase!=='done')return;
   const url=new URL(location.href);url.hash='shot='+encode(moment);
-  const text='这张全家福，换你来拍。';
-  if(navigator.share){try{await navigator.share({title:'看镜头！',text,url:url.href});return;}catch(e){if(e.name==='AbortError')return;}}
-  try{await navigator.clipboard.writeText(url.href);msg('链接已复制，朋友点开就能接手。');}
-  catch{$('link').hidden=false;$('link').value=url.href;$('link').focus();$('link').select();msg('复制这个链接，请朋友来拍。');}
+  await sharePhoto(url,'这张全家福，换你来拍。',msg,$('link'));
 };
 function route() {
   const raw=location.hash;

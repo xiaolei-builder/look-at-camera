@@ -48,7 +48,7 @@ function gpu(canvas,image) {
 }
 
 // The feathered face layers keep the same poses available in browsers without WebGL.
-function paperLayer(image,x,y,rx,ry) {
+export function paperLayer(image,x,y,rx,ry) {
   const a=document.createElement('canvas');a.width=rx*4;a.height=ry*4;
   const c=a.getContext('2d');c.scale(2,2);
   const src=image.naturalWidth/500;
@@ -68,7 +68,7 @@ function paperRenderer(canvas,image) {
     }
   };
 }
-function grain(c) {
+export function grain(c) {
   const swatch=document.createElement('canvas');swatch.width=swatch.height=85;
   const g=swatch.getContext('2d');let seed=88;
   const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -97,6 +97,18 @@ export class Portrait {
     const c=this.ctx,s=this.overlay.width/500;
     c.setTransform(s,0,0,s,0,0);c.clearRect(0,0,500,500);
     if(p.blink>.04) this.eyelids(c,p.blink);
+    drawTail(c,p,this.pattern);
+  }
+  eyelids(c,b) {
+    for(const [x,ey,tilt] of [[221,74,.10],[258,82,.12]]){
+      c.save();c.translate(x,ey);c.rotate(tilt);c.scale(1,b);
+      c.fillStyle='#eeb071';c.beginPath();c.ellipse(0,0,10,9,0,0,Math.PI*2);c.fill();
+      c.strokeStyle='#5f3824';c.lineWidth=1.65;c.beginPath();c.moveTo(-8,0);c.quadraticCurveTo(0,5,8,0);c.stroke();c.restore();
+    }
+  }
+}
+
+export function drawTail(c,p,pattern) {
     const spine=tailSpine(p);
     c.save();c.lineJoin='round';c.lineCap='round';
     const outline=new Path2D(), left=[],right=[];
@@ -114,13 +126,5 @@ export class Portrait {
       const v=spine[i];c.save();c.translate(v.x,v.y);c.rotate(v.a);
       c.fillStyle=i===39?'#ad602a':'#a55b28';c.beginPath();c.moveTo(-8,-24);c.quadraticCurveTo(-7,-5,3,9);c.quadraticCurveTo(0,-2,4,-4);c.lineTo(9,2);c.lineTo(4,-24);c.closePath();c.fill();c.restore();
     }
-    c.fillStyle=this.pattern;c.fillRect(0,105,220,308);c.restore();
-  }
-  eyelids(c,b) {
-    for(const [x,ey,tilt] of [[221,74,.10],[258,82,.12]]){
-      c.save();c.translate(x,ey);c.rotate(tilt);c.scale(1,b);
-      c.fillStyle='#eeb071';c.beginPath();c.ellipse(0,0,10,9,0,0,Math.PI*2);c.fill();
-      c.strokeStyle='#5f3824';c.lineWidth=1.65;c.beginPath();c.moveTo(-8,0);c.quadraticCurveTo(0,5,8,0);c.stroke();c.restore();
-    }
-  }
+    c.fillStyle=pattern;c.fillRect(0,105,220,308);c.restore();
 }
